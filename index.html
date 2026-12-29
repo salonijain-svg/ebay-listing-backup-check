@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternative to eBay? Back Up Your Listings Before You Switch</title>
+<meta name="description" content="Moving to an alternative to eBay? Check what your Seller Hub listings download leaves out, then save the photos, descriptions and item specifics you could lose.">
+<link rel="canonical" href="https://salonijain-svg.github.io/ebay-listing-backup-check/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="eBay listings backup checker (runs in your browser)">
+<meta property="og:description" content="Drop in your eBay active listings CSV and see what's missing before you end listings or move your catalog.">
+<meta property="og:url" content="https://salonijain-svg.github.io/ebay-listing-backup-check/">
+<style>
+  :root { --ink:#1d2433; --muted:#5b6475; --line:#dde2ea; --bg:#f7f8fa; --ok:#1f7a4d; --warn:#9a5b00; --bad:#b3261e; --accent:#2457c5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:#fff; }
+  main { max-width:760px; margin:0 auto; padding:32px 20px 64px; }
+  h1 { font-size:1.9rem; line-height:1.25; margin:0 0 8px; }
+  h2 { font-size:1.3rem; margin:40px 0 10px; }
+  h3 { font-size:1.05rem; margin:24px 0 6px; }
+  p, li { color:var(--ink); }
+  .byline, .small { color:var(--muted); font-size:.9rem; }
+  .disclosure { background:var(--bg); border-left:4px solid var(--accent); padding:10px 14px; font-size:.95rem; margin:16px 0 24px; }
+  a { color:var(--accent); }
+  table { border-collapse:collapse; width:100%; font-size:.95rem; margin:12px 0; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:var(--bg); }
+  .tool { border:1px solid var(--line); border-radius:10px; padding:18px; background:var(--bg); }
+  .drop { border:2px dashed #b8c1d1; border-radius:8px; padding:22px; text-align:center; background:#fff; cursor:pointer; }
+  .drop.over { border-color:var(--accent); background:#eef3ff; }
+  button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid #b8c1d1; background:#fff; cursor:pointer; margin:6px 6px 0 0; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:10px; margin:14px 0; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .card b { display:block; font-size:1.4rem; }
+  .ok { color:var(--ok); } .warn { color:var(--warn); } .bad { color:var(--bad); }
+  ul.checks { padding-left:0; list-style:none; }
+  ul.checks li { padding:6px 0; border-bottom:1px solid var(--line); }
+  code { background:var(--bg); padding:1px 5px; border-radius:4px; font-size:.9em; }
+  footer { margin-top:48px; padding-top:16px; border-top:1px solid var(--line); }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Alternative to eBay? Back Up Your Listings Before You Switch</h1>
+<p class="byline">Published by Saloni Jain, TrueGether marketing team · Last checked December 2026 · <a href="https://github.com/salonijain-svg/ebay-listing-backup-check">Source on GitHub</a> (MIT license)</p>
+
+<p class="disclosure"><strong>Disclosure:</strong> I work on the marketing team at TrueGether, an online marketplace. TrueGether comes up in one section near the end. The checker below works the same whatever you sell on next, and it never sends your file anywhere.</p>
+
+<p>Say you want to try an <strong>alternative to eBay</strong> in January. You open Seller Hub, download your active listings, and get a spreadsheet. It looks like a backup. It usually isn't a full one. Photos and descriptions are often missing, and that's easy to overlook until the listings are gone.</p>
+
+<p>The listing tool inkFrog is a recent example. According to <a href="https://www.frooition.com/blog/inkfrog-templates-broken-ebay-listings/">Frooition, a company that sells eBay store designs</a>, inkFrog shut down on June 1, 2026. The images it hosted went offline too and left broken pictures in eBay descriptions. If the only copy of your catalog sits on someone else's server, you don't really have a copy.</p>
+
+<p>Below you'll find what eBay's download leaves out, and a small checker that reads your file and lists what you still need to save.</p>
+
+<h2>What the Seller Hub listings download leaves out</h2>
+
+<p>eBay's <a href="https://www.ebay.com/help/selling/selling-tools/seller-hub-reports?id=4096">Seller Hub Reports help page</a> covers the download itself: open Reports, choose Download, click Download report, then pick <em>Listings</em> as the source. When you export eBay listings to CSV this way, you get a spreadsheet of basics such as item number, title, SKU, quantity and price. These are the parts to check for, because they're usually missing:</p>
+
+<ul>
+  <li><strong>Descriptions.</strong> The text you wrote, and any HTML template around it.</li>
+  <li><strong>Photos.</strong> Neither the image files nor their links.</li>
+  <li><strong>eBay item specifics.</strong> Brand, size, color, material and the rest of the fields you filled in one by one.</li>
+</ul>
+
+<p>Look for weights, box sizes and shipping policies too. The checker flags those if your file has no column for them. eBay changes its reports from time to time, so go by your own file, not this list.</p>
+
+<p>Photos have a deadline. eBay's <a href="https://developer.ebay.com/support/kb-article?KBid=1441">developer knowledge base</a> says pictures added to a listing's photo section are kept until 90 days after the listing ends. End a listing on January 5 and you have until early April. Pictures used only inside the description can be removed sooner, so save those first.</p>
+
+<h2>Check your file</h2>
+
+<div class="tool" id="tool">
+  <p class="small">Your CSV is read by JavaScript on this page and stays on your computer. Nothing is uploaded. You can confirm that in the <a href="https://github.com/salonijain-svg/ebay-listing-backup-check">source</a>.</p>
+
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a CSV file">
+    <strong>Drop your listings CSV here</strong><br>
+    <span class="small">or click to choose a file. Not ready yet? Try the sample.</span>
+    <input type="file" id="file" accept=".csv,text/csv" hidden>
+  </div>
+  <button id="sample" type="button">Try with sample data</button>
+
+  <div id="out" hidden>
+    <div class="cards" id="cards"></div>
+    <h3>What your file has, and what it's missing</h3>
+    <ul class="checks" id="checks"></ul>
+    <h3>Downloads</h3>
+    <p class="small"><b>Backup worklist</b>: one row per listing with its eBay link, plus empty "saved?" columns for photos, description and item specifics, so you can work through them before anything ends.<br>
+    <b>Clean catalog</b>: the fields that matter on any marketplace (title, SKU, price, quantity, condition, category, identifiers), with eBay-only columns removed.</p>
+    <button class="primary" id="dlWork" type="button">Download backup worklist</button>
+    <button id="dlClean" type="button">Download clean catalog</button>
+  </div>
+  <p class="small bad" id="err" hidden></p>
+</div>
+
+<h2>Save the rest before you end anything</h2>
+
+<p>Once the checker has told you what's missing, work through the worklist in this order. Photos go first because they have a deadline.</p>
+
+<ol>
+  <li><strong>Photos first.</strong> Open each listing from the worklist and save the full-size images into a folder named after the SKU (or item number if you never used SKUs). If you shot the photos yourself, check whether the originals are still on your phone or camera before doing this by hand. That's often the fastest route.</li>
+  <li><strong>Descriptions next.</strong> Copy the text into a plain document or a spreadsheet column, keyed by SKU. Leave out any HTML template, since it may not work on another site.</li>
+  <li><strong>Item specifics last.</strong> Buyers often filter by these, so record at least brand, size, color and model for each listing.</li>
+  <li><strong>Mark the row as done</strong> in the worklist. Don't end the eBay listing until its row is complete.</li>
+</ol>
+
+<p>This part is slow, so do it in batches. At 20 listings a day, a 280-item shop takes two weeks.</p>
+
+<h2>Moving the catalog to another marketplace</h2>
+
+<p>The clean catalog file is plain on purpose, so you can map it into whatever comes next. Before you transfer eBay listings to any marketplace, check four things:</p>
+
+<ul>
+  <li>Does it import directly from eBay, or does it take a spreadsheet? Ask exactly which fields a direct import brings across, photos included.</li>
+  <li>How long can titles be? eBay allows 80 characters. Other sites set their own limit.</li>
+  <li>Does it use its own category tree? You may need to re-map categories by hand.</li>
+  <li>Are condition labels the same? "New without tags" on eBay may need a different label elsewhere.</li>
+</ul>
+
+<p><a href="https://www.truegether.com/">TrueGether</a> is one option to look at. You can import your existing eBay listings, so you don't have to add each product again. Here's <a href="https://www.truegether.com/eBayAlternative.html">what TrueGether offers sellers coming from eBay</a>. Whichever site you pick, back up first. An import can only copy what still exists.</p>
+
+<h2>Questions</h2>
+
+<h3>Does this work with files from other tools?</h3>
+<p>Usually. The checker looks for familiar column names (item number, title, custom label or SKU, quantity, price, condition) rather than an exact layout, and it lists the columns it recognized so you can see what it matched.</p>
+
+<h3>Is my data stored anywhere?</h3>
+<p>No. The file is read in your browser and never uploaded. Close the tab and it's gone.</p>
+
+<h3>Found a column it doesn't recognize?</h3>
+<p>Open an issue on the <a href="https://github.com/salonijain-svg/ebay-listing-backup-check/issues">GitHub repository</a> with the column header (not your data) and it'll get added.</p>
+
+<footer class="small">
+  <p>eBay is a trademark of eBay Inc.; this tool is not made or endorsed by eBay. Facts about eBay's report download and photo storage were checked in December 2026 against the pages linked above.</p>
+</footer>
+
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // Column matchers: first match wins for each field.
+  var FIELDS = {
+    item:      [/^item\s*(number|id|#)$/i, /item\s*number/i, /^item\s*id/i],
+    title:     [/^title$/i, /listing\s*title/i, /^item\s*title/i],
+    sku:       [/custom\s*label/i, /\bsku\b/i],
+    qty:       [/available\s*quantity/i, /quantity\s*available/i, /^quantity$/i, /\bqty\b/i],
+    price:     [/current\s*price/i, /buy\s*it\s*now\s*price/i, /start\s*price/i, /^price$/i],
+    condition: [/^condition$/i, /condition\s*(id|name)?$/i],
+    category:  [/category\s*(1\s*)?name/i, /^category$/i, /category/i]
+  };
+  var ID_COLS   = /\b(upc|ean|isbn|mpn|epid|gtin)\b|product\s*id/i;
+  var GAP_COLS = {
+    description: /^(?!.*condition).*description/i,
+    photos:      /pic(ture)?\s*url|photo|image/i,
+    specifics:   /^c:|item\s*specific/i,
+    shipping:    /shipping|postage|package|weight/i
+  };
+
+  // Some spreadsheet apps save "CSV" with semicolons or tabs, so pick the separator that splits the header best.
+  function findSeparator(text) {
+    var lines = text.split(/\r\n|\n|\r/).slice(0, 15), best = ",", most = 0;
+    var head = lines.filter(function (l) { return /item\s*(number|id)|title/i.test(l); })[0] || "";
+    [",", ";", "\t"].forEach(function (s) { var n = head.split(s).length; if (n > most) { most = n; best = s; } });
+    return best;
+  }
+
+  function parseCSV(text) {
+    if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+    var sep = findSeparator(text);
+    var rows = [], row = [], cell = "", q = false;
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) {
+        if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else { q = false; } }
+        else cell += c;
+      } else if (c === '"') q = true;
+      else if (c === sep) { row.push(cell); cell = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); rows.push(row); row = []; cell = "";
+      } else cell += c;
+    }
+    if (cell !== "" || row.length) { row.push(cell); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (v) { return v.trim() !== ""; }); });
+  }
+
+  function findHeader(rows) {
+    for (var i = 0; i < Math.min(rows.length, 15); i++) {
+      var r = rows[i].map(function (h) { return h.trim(); });
+      var hasItem = r.some(function (h) { return /item\s*(number|id)/i.test(h); });
+      var hasTitle = r.some(function (h) { return /title/i.test(h); });
+      if (hasItem || hasTitle) return i;
+    }
+    return 0;
+  }
+
+  function matchColumns(headers) {
+    var map = {};
+    Object.keys(FIELDS).forEach(function (f) {
+      for (var p = 0; p < FIELDS[f].length && map[f] === undefined; p++) {
+        for (var h = 0; h < headers.length; h++) {
+          if (FIELDS[f][p].test(headers[h].trim())) { map[f] = h; break; }
+        }
+      }
+    });
+    map.ids = [];
+    headers.forEach(function (h, i) { if (ID_COLS.test(h)) map.ids.push(i); });
+    map.gaps = {};
+    Object.keys(GAP_COLS).forEach(function (g) {
+      map.gaps[g] = headers.some(function (h) { return GAP_COLS[g].test(h.trim()); });
+    });
+    return map;
+  }
+
+  var state = null;
+
+  // Excel can turn 123456789012 into 1.23457E+11, which loses digits. Never build a link from that.
+  function damagedId(v) { return /^\d+([.,]\d+)?e\+?\d+$/i.test(v); }
+  function itemId(r) { var v = get(r, state.map.item); return damagedId(v) ? "" : v.replace(/[^0-9]/g, ""); }
+
+  function get(r, idx) { return idx === undefined ? "" : (r[idx] || "").trim(); }
+
+  function analyze(text) {
+    var rows = parseCSV(text);
+    if (rows.length < 2) throw new Error("That file has no listing rows. Is it the listings download from Seller Hub?");
+    var hi = findHeader(rows);
+    var headers = rows[hi];
+    var data = rows.slice(hi + 1).filter(function (r) { return r.length > 1; });
+    var map = matchColumns(headers);
+    if (!data.length) throw new Error("That file has column names but no listings.");
+    if (map.title === undefined && map.item === undefined)
+      throw new Error("Couldn't find an item number or title column. The checker needs at least one of them.");
+
+    var noSku = 0, zeroQty = 0, noId = 0, skuSeen = Object.create(null), dupSku = 0, badId = 0;
+    data.forEach(function (r) {
+      if (damagedId(get(r, map.item))) badId++;
+      var sku = get(r, map.sku);
+      if (!sku) noSku++;
+      else { if (skuSeen[sku]) dupSku++; skuSeen[sku] = true; }
+      var qty = get(r, map.qty);
+      if (qty !== "" && Number(qty.replace(/,/g, "")) === 0) zeroQty++;
+      if (map.ids.length && !map.ids.some(function (i) { var v = get(r, i); return v && !/^(does not apply|n\/a|na|-)$/i.test(v); })) noId++;
+    });
+
+    state = { headers: headers, data: data, map: map };
+    render({ count: data.length, noSku: noSku, zeroQty: zeroQty, noId: noId, dupSku: dupSku, badId: badId });
+  }
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
+
+  function render(s) {
+    var m = state.map;
+    var cards = document.getElementById("cards"); cards.innerHTML = "";
+    [["Rows found", s.count], ["Without a SKU", m.sku === undefined ? "no column" : s.noSku],
+     ["Quantity 0", m.qty === undefined ? "no column" : s.zeroQty],
+     ["No product ID", m.ids.length ? s.noId : "no column"]].forEach(function (c) {
+      var d = el("div", "card"); d.appendChild(el("b", null, String(c[1]))); d.appendChild(el("span", "small", c[0])); cards.appendChild(d);
+    });
+
+    var checks = document.getElementById("checks"); checks.innerHTML = "";
+    function line(cls, mark, text) { var li = el("li"); li.appendChild(el("span", cls, mark + " ")); li.appendChild(document.createTextNode(text)); checks.appendChild(li); }
+
+    var found = Object.keys(FIELDS).filter(function (f) { return m[f] !== undefined; })
+      .map(function (f) { return ({ item: "item number", qty: "quantity", sku: "SKU" }[f] || f) + " (“" + state.headers[m[f]].trim() + "”)"; });
+    line("ok", "✓", "Recognized: " + (found.length ? found.join(", ") : "none") + (m.ids.length ? ", plus " + m.ids.length + " product ID column(s)" : "") + ".");
+
+    var gapText = {
+      description: "No description column. Your listing text isn't in this file, so save it from each listing.",
+      photos: "No photo column. Images aren't in this file, and eBay may remove them 90 days after a listing ends.",
+      specifics: "No item specifics columns. Brand, size, color and similar fields aren't in this file.",
+      shipping: "No shipping or package columns. Weights, sizes and shipping policies aren't in this file."
+    };
+    Object.keys(gapText).forEach(function (g) {
+      if (!m.gaps[g]) line(g === "photos" ? "bad" : "warn", "!", gapText[g]);
+      else line("ok", "✓", "Has " + g + " columns.");
+    });
+    if (m.sku !== undefined && s.noSku) line("warn", "!", s.noSku + " listing(s) have no SKU. The worklist uses the item number for those, so name photo folders by item number.");
+    if (s.dupSku) line("warn", "!", s.dupSku + " SKU(s) appear more than once. Fix these before importing anywhere, or listings may overwrite each other.");
+    if (s.badId) line("bad", "!", s.badId + " item number(s) were shortened by a spreadsheet app (for example 1.23457E+11), so their eBay links are left blank. Download a fresh file from eBay and use it here without opening it first.");
+    if (m.item === undefined) line("warn", "!", "No item number column, so the worklist can't include eBay links.");
+
+    document.getElementById("out").hidden = false;
+    document.getElementById("err").hidden = true;
+  }
+
+  function cleanCell(v) {
+    v = String(v == null ? "" : v);
+    if (/^[=+\-@]/.test(v)) v = "'" + v; // stop spreadsheets running cell text as a formula
+    return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  function toCSV(rows) { return rows.map(function (r) { return r.map(cleanCell).join(","); }).join("\r\n"); }
+  function download(name, text) {
+    var blob = new Blob(["﻿" + text], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  function worklist() {
+    var m = state.map;
+    var rows = [["item_number", "sku", "title", "ebay_link", "photos_saved", "description_saved", "item_specifics_saved", "ok_to_end"]];
+    var seen = {};
+    state.data.forEach(function (r) {
+      var id = itemId(r);
+      if (id && seen[id]) return; // variation rows share one listing, so list it once
+      if (id) seen[id] = true;
+      rows.push([id, get(r, m.sku), get(r, m.title), id ? "https://www.ebay.com/itm/" + id : "", "", "", "", ""]);
+    });
+    download("ebay-backup-worklist.csv", toCSV(rows));
+  }
+
+  function cleanCatalog() {
+    var m = state.map, h = state.headers;
+    var head = ["title", "sku", "price", "quantity", "condition", "category"].concat(m.ids.map(function (i) { return h[i].trim().toLowerCase(); })).concat(["source_item_number"]);
+    var rows = [head], titles = Object.create(null);
+    state.data.forEach(function (r) {
+      var id = itemId(r), title = get(r, m.title);
+      if (id && title && !titles[id]) titles[id] = title;
+      if (!title && id) title = titles[id] || ""; // variation rows can have a blank title
+      rows.push([title, get(r, m.sku), get(r, m.price), get(r, m.qty), get(r, m.condition), get(r, m.category)]
+        .concat(m.ids.map(function (i) { return get(r, i); })).concat([get(r, m.item)]));
+    });
+    download("clean-catalog.csv", toCSV(rows));
+  }
+
+  function showError(msg) { var e = document.getElementById("err"); e.textContent = msg; e.hidden = false; document.getElementById("out").hidden = true; }
+
+  function readFile(f) {
+    if (!f) return;
+    var rd = new FileReader();
+    rd.onload = function () { try { analyze(String(rd.result)); } catch (e) { showError(e.message); } };
+    rd.onerror = function () { showError("Couldn't read that file."); };
+    rd.readAsText(f);
+  }
+
+  var SAMPLE = [
+    "Item number,Title,Custom label (SKU),Available quantity,Current price,Condition,eBay category 1 name,UPC",
+    "1234567890,Enamel camp mug set (4),MUG-004,2,24.00,New,Camping Cookware,Does not apply",
+    "1234567891,Trail running shoes men's 10.5 blue,,1,58.00,New with box,Athletic Shoes,012345678905",
+    "1234567892,Cast iron skillet 10 inch pre-seasoned,SKL-010,0,32.50,New,Skillets,Does not apply",
+    "1234567893,Board game expansion pack sealed,GAME-22,3,19.99,New,Board & Traditional Games,036000291452",
+    "1234567894,Soccer jersey home 2024 size M,GAME-22,1,45.00,New with tags,Soccer-National Teams,Does not apply"
+  ].join("\n");
+
+  var drop = document.getElementById("drop"), file = document.getElementById("file");
+  drop.addEventListener("click", function () { file.click(); });
+  drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); file.click(); } });
+  file.addEventListener("change", function () { readFile(file.files[0]); });
+  ["dragenter", "dragover"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave", "drop"].forEach(function (t) { drop.addEventListener(t, function (e) { e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function (e) { readFile(e.dataTransfer.files[0]); });
+  document.getElementById("sample").addEventListener("click", function () { try { analyze(SAMPLE); } catch (e) { showError(e.message); } });
+  document.getElementById("dlWork").addEventListener("click", worklist);
+  document.getElementById("dlClean").addEventListener("click", cleanCatalog);
+})();
+</script>
+</body>
+</html>
